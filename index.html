@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="build" content="sa-pw-1790703077" />
+<title>Private</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Arvo:wght@700&family=Jost:wght@300;400;500&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{background:#0a0c22;color:#fff;font-family:'Jost',system-ui,sans-serif;font-weight:300;
+       min-height:100vh;display:flex;align-items:center;justify-content:center;-webkit-font-smoothing:antialiased;}
+  .gate{width:100%;max-width:360px;padding:0 26px;text-align:center;}
+  .lock{font-size:28px;margin-bottom:16px;color:#eeb240;}
+  h1{font-family:'Arvo',serif;font-weight:700;font-size:22px;margin-bottom:10px;}
+  p.sub{color:#c5c0d6;font-size:15px;margin-bottom:24px;}
+  input{width:100%;padding:13px 14px;border-radius:4px;border:1px solid rgba(255,255,255,0.16);
+        background:#14172f;color:#fff;font-size:15px;font-family:inherit;text-align:center;}
+  input:focus{outline:none;border-color:#eeb240;}
+  button{margin-top:12px;width:100%;padding:13px;border:none;border-radius:4px;background:#9a2360;color:#fff;
+         font-family:inherit;font-size:15px;font-weight:500;cursor:pointer;transition:background .15s ease;}
+  button:hover{background:#c63a82;}
+  .err{margin-top:14px;color:#ec7540;font-size:14px;min-height:18px;}
+</style>
+</head>
+<body>
+  <div class="gate">
+    <div class="lock">&#128274;</div>
+    <h1>This page is private</h1>
+    <p class="sub">Enter the password to continue.</p>
+    <form id="f">
+      <input id="pw" type="password" autofocus autocomplete="off" placeholder="Password" />
+      <button type="submit">Enter</button>
+      <div class="err" id="err"></div>
+    </form>
+  </div>
+<script>
+(function(){
+  var API='https://canon-door-main.up.railway.app';
+  var f=document.getElementById('f'),pw=document.getElementById('pw'),err=document.getElementById('err');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();err.textContent='';
+    fetch(API+'/api/front',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:pw.value})})
+      .then(function(r){return r.json().then(function(d){return {s:r.status,d:d};});})
+      .then(function(x){
+        if(x.d&&x.d.ok){document.open();document.write(x.d.html);document.close();return;}
+        err.textContent=x.s===429?"Too many tries. Wait fifteen minutes, then try again.":"That's not it \u2014 try again.";pw.value='';pw.focus();
+      })
+      .catch(function(){err.textContent="Couldn't reach the server. Try again in a moment.";});
+  });
+})();
+</script>
+</body>
+</html>

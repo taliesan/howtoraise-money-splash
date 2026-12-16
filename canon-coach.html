@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0c22">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Canon Coach · RaiseMoney.ai</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Arvo:ital,wght@0,400;0,700;1,400&family=Jost:wght@300;400;500;600&display=swap');
+
+  :root{
+    --plum:#0a0c22; --plum-card:#14172f; --plum-line:rgba(255,255,255,0.08);
+    --paper:#ffffff; --gold:#eeb240; --gold-deep:#c68920; --pink:#9a2360;
+    --ink-faint:#a9a3bd; --ink-mid:#d8d4e6;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  body{background:var(--plum); color:var(--paper); font-family:'Jost',system-ui,sans-serif;
+       font-weight:400; line-height:1.7; -webkit-font-smoothing:antialiased}
+  a{color:var(--gold); text-decoration:none; border-bottom:1px solid transparent; padding-bottom:1px}
+  a:hover{border-color:var(--gold)}
+  .wrap{max-width:760px; margin:0 auto; padding:0 26px}
+  [hidden]{display:none !important}
+
+  header.top{padding:64px 0 30px}
+  .status-eyebrow{font-size:12px; letter-spacing:.24em; text-transform:uppercase;
+                  color:var(--gold); font-weight:500; margin-bottom:16px}
+  .brand{font-family:'Arvo',serif; font-weight:700; font-size:30px; letter-spacing:-.01em}
+  .brand .ai{font-style:italic; color:var(--gold); font-weight:400}
+
+  .hero{padding-bottom:22px}
+  h1{font-family:'Arvo',serif; font-weight:700; font-size:clamp(30px,4.8vw,40px);
+     line-height:1.18; letter-spacing:-.01em}
+  h1 em{display:block; font-style:italic; color:var(--gold); font-weight:400}
+  .lede{margin-top:18px; color:var(--ink-mid); font-size:18px; max-width:60ch}
+
+  .group{border-top:1px solid var(--plum-line); padding-top:30px; margin-bottom:2px;
+          font-family:'Arvo',serif; font-style:italic; font-weight:400;
+          font-size:22px; color:var(--gold)}
+  .group + .step{border-top:none; padding-top:14px}
+
+  .step{display:grid; grid-template-columns:56px 1fr; gap:22px;
+        padding:30px 0; border-top:1px solid var(--plum-line)}
+  .num{width:42px; height:42px; border-radius:50%; background:var(--plum-card);
+       border:1px solid var(--plum-line); color:var(--gold); font-family:'Arvo',serif;
+       font-weight:700; font-size:18px; display:flex; align-items:center; justify-content:center}
+  .loc{color:var(--gold-deep); font-size:12.5px; font-weight:600;
+       letter-spacing:.14em; text-transform:uppercase; margin-bottom:9px}
+  h2{font-family:'Arvo',serif; font-weight:700; font-size:23px; line-height:1.25; margin-bottom:12px}
+  .step p{color:var(--ink-mid); font-size:17.5px; max-width:60ch}
+  .step p b{color:var(--paper); font-weight:600}
+  .step p + p{margin-top:12px}
+  .step p.after{margin-top:16px}
+
+  .note{margin-top:20px; max-width:60ch; background:var(--plum-card);
+        border:1px solid var(--plum-line); border-left:3px solid var(--gold);
+        border-radius:0 6px 6px 0; padding:16px 20px;
+        color:var(--ink-mid); font-size:16.5px}
+
+  .dl{display:inline-block; margin:16px 10px 0 0; background:var(--pink); color:#fff;
+      font-weight:600; font-size:16px; border-radius:4px; padding:13px 26px;
+      border:none; transition:background .15s ease; font-family:inherit; cursor:pointer}
+  .dl:hover{background:#c63a82; border:none}
+  .dl:focus-visible, .gate input:focus-visible{outline:2px solid var(--gold); outline-offset:3px}
+
+  .say{background:rgba(255,255,255,0.04); border-left:3px solid var(--gold);
+       padding:15px 20px; margin:16px 0; max-width:60ch;
+       font-family:'Arvo',serif; font-style:italic; font-size:20px; color:var(--paper)}
+
+  main{padding-bottom:80px}
+  .out{border-top:1px solid var(--plum-line); padding-top:22px; font-size:14px; letter-spacing:.14em; text-transform:uppercase}
+  .out a{color:var(--ink-faint)}
+
+  /* the sign-in */
+  .gate{border-top:1px solid var(--plum-line); padding-top:30px; max-width:60ch}
+  .gate label.loc{display:block}
+  .gate input[type=password]{width:100%; background:var(--plum-card); border:1px solid var(--plum-line);
+       border-radius:6px; color:var(--paper); font-family:'Arvo',serif; font-size:22px; letter-spacing:.1em;
+       padding:14px 18px}
+  .agree{display:grid; grid-template-columns:28px 1fr; gap:14px; align-items:start; margin-top:26px; cursor:pointer;
+         color:var(--ink-mid); font-size:17.5px}
+  .agree input{appearance:none; -webkit-appearance:none; width:24px; height:24px; margin-top:4px; cursor:pointer;
+         background:var(--plum-card); border:1px solid var(--ink-faint); border-radius:4px; display:grid; place-content:center}
+  .agree input::after{content:""; width:12px; height:12px; border-radius:2px; background:var(--gold); transform:scale(0); transition:transform .12s ease-out}
+  .agree input:checked{border-color:var(--gold)}
+  .agree input:checked::after{transform:scale(1)}
+  .agree input:focus-visible{outline:2px solid var(--gold); outline-offset:3px}
+  .gate .dl{margin-top:28px}
+  .gate .dl:disabled{background:var(--plum-card); color:var(--ink-faint); border:1px solid var(--plum-line); cursor:not-allowed}
+  .err{margin-top:18px; color:var(--gold); font-size:16.5px; min-height:1.7em}
+  .fine{margin-top:26px; color:var(--ink-faint); font-size:15px}
+
+  @media (max-width:600px){
+    header.top{padding:46px 0 26px}
+    .step{grid-template-columns:46px 1fr; gap:16px}
+    .num{width:38px; height:38px; font-size:16px}
+  }
+  @media (prefers-reduced-motion:reduce){ *{transition:none !important} }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="status-eyebrow">Skills &middot; Canon Coach</div>
+    <div class="brand">RaiseMoney<span class="ai">.ai</span></div>
+  </div>
+</header>
+
+<main class="wrap" id="gate" hidden>
+  <section class="hero">
+    <h1>Enter the password <em>Geoffrey gave you.</em></h1>
+  </section>
+  <form class="gate" id="f" autocomplete="off">
+    <label class="loc" for="pw">Password</label>
+    <input id="pw" type="password" required autocapitalize="characters" autocorrect="off" spellcheck="false">
+    <label class="agree">
+      <input id="agree" type="checkbox">
+      <span>I understand that if I share this page with anyone, or use any of its contents outside of my relationship with Geoffrey, I become financially responsible for his retirement.</span>
+    </label>
+    <button class="dl" id="go" type="submit" disabled>Let me in</button>
+    <div class="err" id="err" role="alert"></div>
+    <p class="fine">This page is private. Each password belongs to one person, and Geoffrey is told when it is used.</p>
+  </form>
+</main>
+
+<main class="wrap" id="inside" hidden></main>
+
+<script>
+(function(){
+  var API='https://canon-door-main.up.railway.app', KEY='canon-coach';
+  var gate=document.getElementById('gate'), inside=document.getElementById('inside'), f=document.getElementById('f'),
+      pw=document.getElementById('pw'), box=document.getElementById('agree'), go=document.getElementById('go'), err=document.getElementById('err');
+  function keep(t){ try{ t?localStorage.setItem(KEY,t):localStorage.removeItem(KEY); }catch(_){} }
+  function kept(){ try{ return localStorage.getItem(KEY); }catch(_){ return null; } }
+  function showGate(){ inside.hidden=true; inside.innerHTML=''; gate.hidden=false; box.checked=false; go.disabled=true; pw.value=''; pw.focus(); }
+  function showInside(html){ gate.hidden=true; inside.innerHTML=html; inside.hidden=false; window.scrollTo(0,0); }
+  box.addEventListener('change',function(){ go.disabled=!box.checked; });
+  window.addEventListener('pageshow',function(){ if(!gate.hidden){ box.checked=false; go.disabled=true; } });
+  inside.addEventListener('click',function(e){ var a=e.target.closest('[data-out]'); if(a){ e.preventDefault(); keep(null); showGate(); } });
+  f.addEventListener('submit',function(e){
+    e.preventDefault(); if(!box.checked) return; err.textContent=''; go.disabled=true;
+    fetch(API+'/api/enter',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:pw.value,agree:true})})
+      .then(function(r){ return r.json().then(function(d){ return {s:r.status,d:d}; }); })
+      .then(function(x){
+        if(x.d&&x.d.ok){ keep(x.d.token); showInside(x.d.html); return; }
+        err.textContent = x.s===429 ? 'Too many tries from here. Wait fifteen minutes, then try again.' : "That's not it. Check it with Geoffrey and try again.";
+        pw.value=''; pw.focus(); go.disabled=!box.checked;
+      })
+      .catch(function(){ err.textContent="Couldn't reach the server. Try again in a moment."; go.disabled=!box.checked; });
+  });
+  var t=kept();
+  if(!t){ showGate(); return; }
+  fetch(API+'/api/session',{headers:{Authorization:'Bearer '+t}})
+    .then(function(r){ return r.json(); })
+    .then(function(d){ if(d&&d.ok) showInside(d.html); else { keep(null); showGate(); } })
+    .catch(function(){ showGate(); });
+})();
+</script>
+</body>
+</html>
